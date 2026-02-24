@@ -1,0 +1,19 @@
+version: "3.6"
+services:
+  test: 
+    build: 
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - "3030:3033"
+    # environment:
+      # - NUXT_DB_URL=mongodb_atlas_uri
+  mongo:
+    image: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mongo_data:
